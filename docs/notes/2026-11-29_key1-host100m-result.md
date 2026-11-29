@@ -100,19 +100,18 @@ last 50,000 steps val improved 0.9064 -> 0.8981 (best) and the final `last` was
 never a candidate for early stop. The run was also never killed: one process,
 launched 2026-11-25T00:39:36 CET, finished 2026-11-29T14:28 CET.
 
-## 6. Next: key 2 readiness
+## 6. Next: key 2, now measured
 
-Key 2 is the next phase and the only judge consumer. At the time of writing,
-both endpoints are unreachable from `.53`:
+Both seats came up later the same day (Qwen on `192.168.178.51:8888`, Gemma on
+`192.168.178.200:1234`), and the verdict pass ran over the 133 generations.
+Key 2 **fails on all three dimensions** (coherence 1.20, relevance 1.89,
+language 3.45 against `M_d` 4.50/4.50/4.33 and floors 2/2/3). The full record is
+`docs/reports/2026-11-29_key2-host100m-verdict.md`; the pre-judge generation and
+memorisation work is `docs/notes/2026-11-29_key2-host-generation-and-memorization.md`.
 
-| seat | endpoint | state |
-|---|---|---|
-| Qwen | `192.168.178.51:8888` | port closed, no ICMP reply |
-| Gemma | `192.168.178.200:1234` | port closed, no ICMP reply |
-
-Per plan section 14.2 this is P2, a wait, not a failure: the host run is
-complete and nothing is lost except calendar time. Generation does not need a
-judge and is running now; judging starts when the endpoints answer.
+That is the `pass | fail` row of the 8.4 table: the next unit of work is a
+coverage diagnosis, and D4 only if the diagnosis names composition rather than
+byte count. No arm is started by this note.
 
 ## 7. Artifacts
 
@@ -126,7 +125,9 @@ judge and is running now; judging starts when the endpoints answer.
 
 ## 8. What this does not establish
 
-- Key 2, coherence or language quality. Not measured yet.
+- Key 2, coherence or language quality. Measured separately and it fails;
+  see `docs/reports/2026-11-29_key2-host100m-verdict.md`.
 - Output memorisation. The 50-byte check is run on the generations and
-  recorded separately.
-- That a 100M host is sufficient for the graft phase. That is key 2's call.
+  recorded separately (`docs/notes/2026-11-29_key2-host-generation-and-memorization.md`).
+- That a 100M host is sufficient for the graft phase. That is key 2's call, and
+  key 2 said no.

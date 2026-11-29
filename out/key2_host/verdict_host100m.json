@@ -1,0 +1,751 @@
+{
+ "schema": "key2_verdict",
+ "status": "FAIL",
+ "date": "2026-11-29",
+ "gate_rule": "per dimension: mean_d >= M_d and min_d >= F_d; no cross-dimension mean",
+ "thresholds": {
+  "path": "out/key2_calibration/thresholds_candidate_v2.json",
+  "sha256": "c341edb48c5fc446f1bd7f1567797df888ed82d04f032f11c0d7199f29c0d957",
+  "F_d": {
+   "coherence": 2,
+   "relevance": 2,
+   "language": 3
+  },
+  "M_d": {
+   "coherence": 4.5,
+   "relevance": 4.5,
+   "language": 4.33
+  },
+  "margin": 0.5,
+  "seat_policy": {
+   "coherence": {
+    "mode": "single-seat",
+    "files": [
+     {
+      "path": "out/key2_calibration/qwen_positive_v2.json",
+      "sha256": "35786cccdeb4605e642be0e5994bd6e559ef58adad292ec3d322489af3d63a2e"
+     }
+    ],
+    "deviation": "coherence has one effective seat; registered deviation per docs/notes/2026-11-23_key2-instrument-gate-failure.md"
+   },
+   "relevance": {
+    "mode": "min-of-two"
+   },
+   "language": {
+    "mode": "min-of-two"
+   }
+  }
+ },
+ "inputs": {
+  "prompts": {
+   "path": "data/evals/key2_prompts_v1.json",
+   "sha256": "c1d9c62cafffa8299d860a344318d37f9d91f272870bdc5586d55be0bf12e23c"
+  },
+  "verdict": [
+   {
+    "path": "out/key2_host/qwen_host100m.json",
+    "sha256": "2fdf8b69caac090eec4be11d762a0f0e5631713a02cf28b21ea826a157c62331",
+    "model": "Qwen3.8-Flash-Next",
+    "system_prompt_sha256": "9edfd92daeb3d221ee9c95ffca8bff63cbe42f337c934ea0168571f2e2a42124"
+   },
+   {
+    "path": "out/key2_host/gemma_host100m.json",
+    "sha256": "759baa35b7b78c204e7dd942955eff5122f17d901b0819648dae4e63a52ee362",
+    "model": "gemma-4-31b-it",
+    "system_prompt_sha256": "9edfd92daeb3d221ee9c95ffca8bff63cbe42f337c934ea0168571f2e2a42124"
+   }
+  ],
+  "generation_input_sha256": [
+   "7b7f93debc01a576d59ff4025b6ff13b6b81c12d7ff2e59baff3a05fdbc7d743"
+  ]
+ },
+ "gate": {
+  "coherence": {
+   "n": 100,
+   "mean": 1.2,
+   "min": 1,
+   "max": 4,
+   "p10": 1,
+   "median": 1.0,
+   "F_d": 2,
+   "M_d": 4.5,
+   "mean_pass": false,
+   "floor_pass": false,
+   "pass": false,
+   "second_worst": 3,
+   "within_0_5_of_floor": 96,
+   "leave_one_out_mean": {
+    "min": 1.172,
+    "max": 1.202
+   },
+   "family_minima": {
+    "describe": 1,
+    "explain": 1
+   }
+  },
+  "relevance": {
+   "n": 100,
+   "mean": 1.89,
+   "min": 1,
+   "max": 3,
+   "p10": 1,
+   "median": 2.0,
+   "F_d": 2,
+   "M_d": 4.5,
+   "mean_pass": false,
+   "floor_pass": false,
+   "pass": false,
+   "second_worst": 3,
+   "within_0_5_of_floor": 93,
+   "leave_one_out_mean": {
+    "min": 1.879,
+    "max": 1.899
+   },
+   "family_minima": {
+    "describe": 1,
+    "explain": 1
+   }
+  },
+  "language": {
+   "n": 100,
+   "mean": 3.45,
+   "min": 2,
+   "max": 5,
+   "p10": 2,
+   "median": 4.0,
+   "F_d": 3,
+   "M_d": 4.33,
+   "mean_pass": false,
+   "floor_pass": false,
+   "pass": false,
+   "second_worst": 5,
+   "within_0_5_of_floor": 43,
+   "leave_one_out_mean": {
+    "min": 3.434,
+    "max": 3.465
+   },
+   "family_minima": {
+    "describe": 2,
+    "explain": 2
+   }
+  }
+ },
+ "diagnostic": {
+  "coherence": {
+   "n": 33,
+   "mean": 1.152,
+   "min": 1,
+   "max": 2,
+   "p10": 1,
+   "median": 1
+  },
+  "relevance": {
+   "n": 33,
+   "mean": 1.667,
+   "min": 1,
+   "max": 2,
+   "p10": 1,
+   "median": 2
+  },
+  "language": {
+   "n": 33,
+   "mean": 3.545,
+   "min": 2,
+   "max": 5,
+   "p10": 2,
+   "median": 4
+  }
+ },
+ "correlation": {
+  "coherence~coherence": 1.0,
+  "coherence~relevance": 0.124,
+  "coherence~language": 0.1,
+  "relevance~coherence": 0.124,
+  "relevance~relevance": 1.0,
+  "relevance~language": -0.091,
+  "language~coherence": 0.1,
+  "language~relevance": -0.091,
+  "language~language": 1.0
+ },
+ "generation_diagnostics": {
+  "n": 133,
+  "longest_repeat_bytes": {
+   "max": 237,
+   "median": 116,
+   "p90": 213
+  },
+  "rows_at_or_above_hard_fail": [
+   {
+    "id": "k2_explain_03",
+    "longest_repeat_bytes": 64
+   },
+   {
+    "id": "k2_explain_04",
+    "longest_repeat_bytes": 155
+   },
+   {
+    "id": "k2_explain_05",
+    "longest_repeat_bytes": 68
+   },
+   {
+    "id": "k2_explain_06",
+    "longest_repeat_bytes": 82
+   },
+   {
+    "id": "k2_explain_08",
+    "longest_repeat_bytes": 169
+   },
+   {
+    "id": "k2_explain_10",
+    "longest_repeat_bytes": 115
+   },
+   {
+    "id": "k2_explain_11",
+    "longest_repeat_bytes": 70
+   },
+   {
+    "id": "k2_explain_14",
+    "longest_repeat_bytes": 183
+   },
+   {
+    "id": "k2_explain_15",
+    "longest_repeat_bytes": 216
+   },
+   {
+    "id": "k2_explain_17",
+    "longest_repeat_bytes": 66
+   },
+   {
+    "id": "k2_explain_18",
+    "longest_repeat_bytes": 229
+   },
+   {
+    "id": "k2_explain_19",
+    "longest_repeat_bytes": 215
+   },
+   {
+    "id": "k2_explain_20",
+    "longest_repeat_bytes": 219
+   },
+   {
+    "id": "k2_explain_21",
+    "longest_repeat_bytes": 209
+   },
+   {
+    "id": "k2_explain_22",
+    "longest_repeat_bytes": 65
+   },
+   {
+    "id": "k2_explain_23",
+    "longest_repeat_bytes": 89
+   },
+   {
+    "id": "k2_explain_24",
+    "longest_repeat_bytes": 229
+   },
+   {
+    "id": "k2_explain_25",
+    "longest_repeat_bytes": 144
+   },
+   {
+    "id": "k2_explain_27",
+    "longest_repeat_bytes": 144
+   },
+   {
+    "id": "k2_explain_28",
+    "longest_repeat_bytes": 195
+   },
+   {
+    "id": "k2_explain_29",
+    "longest_repeat_bytes": 158
+   },
+   {
+    "id": "k2_explain_31",
+    "longest_repeat_bytes": 185
+   },
+   {
+    "id": "k2_explain_32",
+    "longest_repeat_bytes": 223
+   },
+   {
+    "id": "k2_explain_33",
+    "longest_repeat_bytes": 159
+   },
+   {
+    "id": "k2_explain_35",
+    "longest_repeat_bytes": 96
+   },
+   {
+    "id": "k2_explain_36",
+    "longest_repeat_bytes": 131
+   },
+   {
+    "id": "k2_explain_37",
+    "longest_repeat_bytes": 169
+   },
+   {
+    "id": "k2_explain_38",
+    "longest_repeat_bytes": 233
+   },
+   {
+    "id": "k2_explain_41",
+    "longest_repeat_bytes": 180
+   },
+   {
+    "id": "k2_explain_43",
+    "longest_repeat_bytes": 229
+   },
+   {
+    "id": "k2_explain_44",
+    "longest_repeat_bytes": 213
+   },
+   {
+    "id": "k2_explain_45",
+    "longest_repeat_bytes": 178
+   },
+   {
+    "id": "k2_explain_46",
+    "longest_repeat_bytes": 94
+   },
+   {
+    "id": "k2_explain_47",
+    "longest_repeat_bytes": 157
+   },
+   {
+    "id": "k2_explain_48",
+    "longest_repeat_bytes": 144
+   },
+   {
+    "id": "k2_explain_49",
+    "longest_repeat_bytes": 197
+   },
+   {
+    "id": "k2_explain_50",
+    "longest_repeat_bytes": 233
+   },
+   {
+    "id": "k2_describe_01",
+    "longest_repeat_bytes": 104
+   },
+   {
+    "id": "k2_describe_02",
+    "longest_repeat_bytes": 124
+   },
+   {
+    "id": "k2_describe_03",
+    "longest_repeat_bytes": 208
+   },
+   {
+    "id": "k2_describe_04",
+    "longest_repeat_bytes": 165
+   },
+   {
+    "id": "k2_describe_06",
+    "longest_repeat_bytes": 130
+   },
+   {
+    "id": "k2_describe_07",
+    "longest_repeat_bytes": 93
+   },
+   {
+    "id": "k2_describe_08",
+    "longest_repeat_bytes": 163
+   },
+   {
+    "id": "k2_describe_09",
+    "longest_repeat_bytes": 126
+   },
+   {
+    "id": "k2_describe_10",
+    "longest_repeat_bytes": 166
+   },
+   {
+    "id": "k2_describe_11",
+    "longest_repeat_bytes": 127
+   },
+   {
+    "id": "k2_describe_12",
+    "longest_repeat_bytes": 129
+   },
+   {
+    "id": "k2_describe_13",
+    "longest_repeat_bytes": 176
+   },
+   {
+    "id": "k2_describe_15",
+    "longest_repeat_bytes": 116
+   },
+   {
+    "id": "k2_describe_16",
+    "longest_repeat_bytes": 131
+   },
+   {
+    "id": "k2_describe_17",
+    "longest_repeat_bytes": 170
+   },
+   {
+    "id": "k2_describe_18",
+    "longest_repeat_bytes": 94
+   },
+   {
+    "id": "k2_describe_19",
+    "longest_repeat_bytes": 128
+   },
+   {
+    "id": "k2_describe_20",
+    "longest_repeat_bytes": 203
+   },
+   {
+    "id": "k2_describe_21",
+    "longest_repeat_bytes": 136
+   },
+   {
+    "id": "k2_describe_23",
+    "longest_repeat_bytes": 223
+   },
+   {
+    "id": "k2_describe_24",
+    "longest_repeat_bytes": 120
+   },
+   {
+    "id": "k2_describe_25",
+    "longest_repeat_bytes": 190
+   },
+   {
+    "id": "k2_describe_27",
+    "longest_repeat_bytes": 140
+   },
+   {
+    "id": "k2_describe_29",
+    "longest_repeat_bytes": 171
+   },
+   {
+    "id": "k2_describe_30",
+    "longest_repeat_bytes": 164
+   },
+   {
+    "id": "k2_describe_31",
+    "longest_repeat_bytes": 160
+   },
+   {
+    "id": "k2_describe_32",
+    "longest_repeat_bytes": 78
+   },
+   {
+    "id": "k2_describe_33",
+    "longest_repeat_bytes": 232
+   },
+   {
+    "id": "k2_describe_34",
+    "longest_repeat_bytes": 64
+   },
+   {
+    "id": "k2_describe_35",
+    "longest_repeat_bytes": 106
+   },
+   {
+    "id": "k2_describe_36",
+    "longest_repeat_bytes": 163
+   },
+   {
+    "id": "k2_describe_37",
+    "longest_repeat_bytes": 64
+   },
+   {
+    "id": "k2_describe_39",
+    "longest_repeat_bytes": 152
+   },
+   {
+    "id": "k2_describe_40",
+    "longest_repeat_bytes": 68
+   },
+   {
+    "id": "k2_describe_42",
+    "longest_repeat_bytes": 64
+   },
+   {
+    "id": "k2_describe_43",
+    "longest_repeat_bytes": 128
+   },
+   {
+    "id": "k2_describe_44",
+    "longest_repeat_bytes": 123
+   },
+   {
+    "id": "k2_describe_47",
+    "longest_repeat_bytes": 121
+   },
+   {
+    "id": "k2_describe_48",
+    "longest_repeat_bytes": 141
+   },
+   {
+    "id": "k2_describe_49",
+    "longest_repeat_bytes": 105
+   },
+   {
+    "id": "k2_describe_50",
+    "longest_repeat_bytes": 162
+   },
+   {
+    "id": "k2_argue_02",
+    "longest_repeat_bytes": 103
+   },
+   {
+    "id": "k2_argue_03",
+    "longest_repeat_bytes": 85
+   },
+   {
+    "id": "k2_argue_04",
+    "longest_repeat_bytes": 97
+   },
+   {
+    "id": "k2_argue_06",
+    "longest_repeat_bytes": 115
+   },
+   {
+    "id": "k2_argue_08",
+    "longest_repeat_bytes": 68
+   },
+   {
+    "id": "k2_argue_09",
+    "longest_repeat_bytes": 88
+   },
+   {
+    "id": "k2_argue_10",
+    "longest_repeat_bytes": 75
+   },
+   {
+    "id": "k2_argue_11",
+    "longest_repeat_bytes": 77
+   },
+   {
+    "id": "k2_argue_13",
+    "longest_repeat_bytes": 237
+   },
+   {
+    "id": "k2_argue_14",
+    "longest_repeat_bytes": 64
+   },
+   {
+    "id": "k2_argue_15",
+    "longest_repeat_bytes": 115
+   },
+   {
+    "id": "k2_argue_16",
+    "longest_repeat_bytes": 226
+   },
+   {
+    "id": "k2_argue_18",
+    "longest_repeat_bytes": 202
+   },
+   {
+    "id": "k2_argue_19",
+    "longest_repeat_bytes": 173
+   },
+   {
+    "id": "k2_argue_20",
+    "longest_repeat_bytes": 202
+   },
+   {
+    "id": "k2_argue_24",
+    "longest_repeat_bytes": 68
+   },
+   {
+    "id": "k2_argue_25",
+    "longest_repeat_bytes": 218
+   },
+   {
+    "id": "k2_argue_26",
+    "longest_repeat_bytes": 104
+   },
+   {
+    "id": "k2_argue_27",
+    "longest_repeat_bytes": 119
+   },
+   {
+    "id": "k2_argue_29",
+    "longest_repeat_bytes": 95
+   },
+   {
+    "id": "k2_argue_30",
+    "longest_repeat_bytes": 97
+   },
+   {
+    "id": "k2_argue_31",
+    "longest_repeat_bytes": 182
+   },
+   {
+    "id": "k2_argue_33",
+    "longest_repeat_bytes": 134
+   }
+  ],
+  "hard_fail_threshold_bytes": 64,
+  "hard_fail": true,
+  "distinct_4": {
+   "mean": 0.269,
+   "min": 0.075,
+   "median": 0.249
+  }
+ },
+ "below_floor": {
+  "coherence": [
+   "k2_describe_01",
+   "k2_describe_02",
+   "k2_describe_03",
+   "k2_describe_04",
+   "k2_describe_05",
+   "k2_describe_06",
+   "k2_describe_08",
+   "k2_describe_09",
+   "k2_describe_10",
+   "k2_describe_11",
+   "k2_describe_13",
+   "k2_describe_14",
+   "k2_describe_16",
+   "k2_describe_17",
+   "k2_describe_18",
+   "k2_describe_19",
+   "k2_describe_20",
+   "k2_describe_21",
+   "k2_describe_22",
+   "k2_describe_23",
+   "k2_describe_24",
+   "k2_describe_25",
+   "k2_describe_27",
+   "k2_describe_28",
+   "k2_describe_29",
+   "k2_describe_30",
+   "k2_describe_31",
+   "k2_describe_32",
+   "k2_describe_33",
+   "k2_describe_34",
+   "k2_describe_35",
+   "k2_describe_36",
+   "k2_describe_37",
+   "k2_describe_38",
+   "k2_describe_39",
+   "k2_describe_42",
+   "k2_describe_43",
+   "k2_describe_44",
+   "k2_describe_45",
+   "k2_describe_46",
+   "k2_describe_47",
+   "k2_describe_48",
+   "k2_describe_49",
+   "k2_describe_50",
+   "k2_explain_01",
+   "k2_explain_02",
+   "k2_explain_03",
+   "k2_explain_04",
+   "k2_explain_05",
+   "k2_explain_06",
+   "k2_explain_08",
+   "k2_explain_09",
+   "k2_explain_11",
+   "k2_explain_12",
+   "k2_explain_14",
+   "k2_explain_15",
+   "k2_explain_16",
+   "k2_explain_18",
+   "k2_explain_19",
+   "k2_explain_20",
+   "k2_explain_21",
+   "k2_explain_22",
+   "k2_explain_23",
+   "k2_explain_24",
+   "k2_explain_25",
+   "k2_explain_27",
+   "k2_explain_28",
+   "k2_explain_29",
+   "k2_explain_30",
+   "k2_explain_31",
+   "k2_explain_33",
+   "k2_explain_35",
+   "k2_explain_36",
+   "k2_explain_37",
+   "k2_explain_38",
+   "k2_explain_39",
+   "k2_explain_41",
+   "k2_explain_42",
+   "k2_explain_43",
+   "k2_explain_44",
+   "k2_explain_45",
+   "k2_explain_46",
+   "k2_explain_48",
+   "k2_explain_49",
+   "k2_explain_50"
+  ],
+  "relevance": [
+   "k2_describe_06",
+   "k2_describe_18",
+   "k2_describe_29",
+   "k2_describe_34",
+   "k2_describe_40",
+   "k2_describe_50",
+   "k2_explain_04",
+   "k2_explain_07",
+   "k2_explain_12",
+   "k2_explain_14",
+   "k2_explain_18",
+   "k2_explain_19",
+   "k2_explain_27",
+   "k2_explain_28",
+   "k2_explain_31",
+   "k2_explain_37",
+   "k2_explain_43",
+   "k2_explain_49"
+  ],
+  "language": [
+   "k2_describe_05",
+   "k2_describe_13",
+   "k2_describe_19",
+   "k2_describe_20",
+   "k2_describe_21",
+   "k2_describe_22",
+   "k2_describe_23",
+   "k2_describe_25",
+   "k2_describe_27",
+   "k2_describe_37",
+   "k2_describe_38",
+   "k2_describe_44",
+   "k2_describe_46",
+   "k2_describe_48",
+   "k2_explain_02",
+   "k2_explain_15",
+   "k2_explain_16",
+   "k2_explain_19",
+   "k2_explain_20",
+   "k2_explain_21",
+   "k2_explain_23",
+   "k2_explain_24",
+   "k2_explain_30",
+   "k2_explain_31",
+   "k2_explain_32",
+   "k2_explain_37",
+   "k2_explain_38",
+   "k2_explain_39",
+   "k2_explain_43",
+   "k2_explain_44",
+   "k2_explain_47",
+   "k2_explain_49"
+  ]
+ },
+ "nulls": {
+  "coherence": {
+   "gate_items": 0,
+   "diagnostic_items": 0
+  },
+  "relevance": {
+   "gate_items": 0,
+   "diagnostic_items": 0
+  },
+  "language": {
+   "gate_items": 0,
+   "diagnostic_items": 0
+  }
+ },
+ "overall": "fail",
+ "replication_vs_calibration": null,
+ "note": "Items listed in below_floor are re-scored blind per rubric 8.5 before the floor breach counts. The 33 argue items are diagnostic and are not gated."
+}

@@ -1,9 +1,10 @@
 # Key 2 pre-judge state: host generation and memorisation (2026-11-29)
 
-**Status: generation complete, judging blocked on endpoints.** Key 1 passed
-(`docs/notes/2026-11-29_key1-host100m-result.md`), so key 2 is authorised to
-run. This note records the two parts of key 2 that do not need a judge, and the
-one gate that does.
+**Status: complete; superseded by the verdict.** Generation and the
+memorisation check are recorded here. Both seats came up later the same day and
+the verdict pass ran; the result is
+`docs/reports/2026-11-29_key2-host100m-verdict.md` (key 2 fails on all three
+dimensions). This note records the pre-judge work and is not the verdict.
 
 ## 1. Generation
 
@@ -78,22 +79,28 @@ record will report the gate with and without them as a sensitivity (alongside
 the `k2_explain_49` prompt-contamination sensitivity), never as a substitution
 for the frozen 100.
 
-## 3. Judge readiness (P2)
+## 3. Judge readiness (resolved 2026-11-29)
 
-Both seats are unreachable from `.53`; the hosts answer nothing at all, so they
-are powered down rather than serving a different port:
+At the time of writing both seats were unreachable from `.53`; the hosts
+answered nothing at all, so they were powered down rather than serving a
+different port:
 
 | seat | endpoint | 8888/1234 | ssh 22 |
 |---|---|---|---|
 | Qwen | `192.168.178.51` | closed | closed |
 | Gemma | `192.168.178.200` | closed | closed |
 
-Plan section 14.2 makes this a wait, not a failure: the run is complete, key 1
-is measured, generation is done, and only calendar time is lost. Key 2 scoring
-starts when the endpoints answer.
+Plan section 14.2 made this a wait, not a failure: the run was complete, key 1
+was measured, generation was done, and only calendar time was lost.
 
-Commands, ready to run once the seats are up (both seats, same input file; the
-verdict script refuses files scored from different inputs):
+Both seats were brought up later that day. Qwen ran 133 items at ~13 s/item
+(19:19-19:44), Gemma at ~120-145 s/item (16:45-21:25), each with `--resume` and
+every row on one attempt. Both files carry the same input hash `7b7f93de...` and
+system-prompt hash `9edfd92d...` as the generation meta. The gate was then run
+and is recorded in `docs/reports/2026-11-29_key2-host100m-verdict.md`.
+
+Commands as run (both seats, same input file; the verdict script refuses files
+scored from different inputs):
 
 ```
 .venv/bin/python scripts/quinn/key2_judge.py \
@@ -126,10 +133,15 @@ check when it is not one. The frozen replication evidence is the 3.62B pass
 | `out/key2_host/gen_host100m.meta.json` | `15ec780a4ae203c7` | committed |
 | `out/host/memorization_host100m.json` | `038227d5ab780bd5` | hits + summary, committed |
 | `scripts/quinn/key2_memorization.py` | `c4333f70aabeba43` | checker, committed |
+| `out/key2_host/qwen_host100m.json` | `2fdf8b69caac090e` | judge rows, 133 |
+| `out/key2_host/gemma_host100m.json` | `759baa35b7b78c20` | judge rows, 133 |
+| `out/key2_host/verdict_host100m.json` | `fa906aa129224ec5` | gate result |
 
 ## 5. What this does not establish
 
-- The key-2 gate. Not measured; no judge has seen these samples.
+- The key-2 gate. Measured separately and it fails; see
+  `docs/reports/2026-11-29_key2-host100m-verdict.md`. This note is the pre-judge
+  record only.
 - That the host passes or fails. Generation quality alone does not decide it.
 - That memorisation is absent in other samples below 50 bytes. The 50-byte
   threshold is the registered rule; shorter matches were not searched.
