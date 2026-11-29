@@ -1,7 +1,9 @@
 # Host run launch record (2026-11-25)
 
-**Status: RUNNING.** This note records the launch; it does not change the
-frozen G0 record (`docs/notes/2026-11-24_host-g0-completion.md`, `f49d9b5`).
+**Status: DONE (2026-11-29T14:28 CET).** This note records the launch; it does
+not change the frozen G0 record (`docs/notes/2026-11-24_host-g0-completion.md`,
+`f49d9b5`). Final numbers and scoring are in
+`docs/notes/2026-11-29_key1-host100m-result.md`.
 
 ## 1. Launch
 

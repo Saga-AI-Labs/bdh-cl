@@ -1,0 +1,148 @@
+{
+ "schema": "key2_memorization_v1",
+ "date": "2026-11-29",
+ "generations": "out/key2_host/gen_host100m.jsonl",
+ "generations_sha256": "7b7f93debc01a576d59ff4025b6ff13b6b81c12d7ff2e59baff3a05fdbc7d743",
+ "samples": 133,
+ "window_bytes": 50,
+ "method": "exact polynomial hash over every window, confirmed by byte compare",
+ "corpora": {
+  "fineweb_train.txt": {
+   "path": "data/host/fineweb_train.txt",
+   "bytes": 1999999882,
+   "sha256": "4692331783fb84d54d17221e44d917ee18645aee0d3002e592f7c49adf63632f",
+   "hits": 15
+  },
+  "fineweb_val.txt": {
+   "path": "data/host/fineweb_val.txt",
+   "bytes": 7999959,
+   "sha256": "bf4600f0ab4c6b9cbdb7b2e0f0d4022e02f266debb1db8749dddae71b620e9d3",
+   "hits": 0
+  },
+  "fineweb_test.txt": {
+   "path": "data/host/fineweb_test.txt",
+   "bytes": 7999852,
+   "sha256": "43f67e138abc50ea5aa3d736e4648d637eb0b70d62e1f24faf03a578f847c8c1",
+   "hits": 0
+  }
+ },
+ "hits": [
+  {
+   "corpus_offset": 1271347640,
+   "prompt": "k2_explain_40",
+   "sample_offset": 79,
+   "bytes": " allergic reactions in people who are allergic to "
+  },
+  {
+   "corpus_offset": 1698345043,
+   "prompt": "k2_describe_40",
+   "sample_offset": 102,
+   "bytes": " the National Museum of American History and the N"
+  },
+  {
+   "corpus_offset": 1698345044,
+   "prompt": "k2_describe_40",
+   "sample_offset": 103,
+   "bytes": "the National Museum of American History and the Na"
+  },
+  {
+   "corpus_offset": 1698345045,
+   "prompt": "k2_describe_40",
+   "sample_offset": 104,
+   "bytes": "he National Museum of American History and the Nat"
+  },
+  {
+   "corpus_offset": 1698345046,
+   "prompt": "k2_describe_40",
+   "sample_offset": 105,
+   "bytes": "e National Museum of American History and the Nati"
+  },
+  {
+   "corpus_offset": 1698345047,
+   "prompt": "k2_describe_40",
+   "sample_offset": 106,
+   "bytes": " National Museum of American History and the Natio"
+  },
+  {
+   "corpus_offset": 1698345048,
+   "prompt": "k2_describe_40",
+   "sample_offset": 107,
+   "bytes": "National Museum of American History and the Nation"
+  },
+  {
+   "corpus_offset": 1698345049,
+   "prompt": "k2_describe_40",
+   "sample_offset": 108,
+   "bytes": "ational Museum of American History and the Nationa"
+  },
+  {
+   "corpus_offset": 1698345050,
+   "prompt": "k2_describe_40",
+   "sample_offset": 109,
+   "bytes": "tional Museum of American History and the National"
+  },
+  {
+   "corpus_offset": 1698345051,
+   "prompt": "k2_describe_40",
+   "sample_offset": 110,
+   "bytes": "ional Museum of American History and the National "
+  },
+  {
+   "corpus_offset": 1858704172,
+   "prompt": "k2_explain_34",
+   "sample_offset": 4,
+   "bytes": " researchers are concerned with the conservation o"
+  },
+  {
+   "corpus_offset": 1858704173,
+   "prompt": "k2_explain_34",
+   "sample_offset": 5,
+   "bytes": "researchers are concerned with the conservation of"
+  },
+  {
+   "corpus_offset": 1858704174,
+   "prompt": "k2_explain_34",
+   "sample_offset": 6,
+   "bytes": "esearchers are concerned with the conservation of "
+  },
+  {
+   "corpus_offset": 1858704175,
+   "prompt": "k2_explain_34",
+   "sample_offset": 7,
+   "bytes": "searchers are concerned with the conservation of t"
+  },
+  {
+   "corpus_offset": 1858704176,
+   "prompt": "k2_explain_34",
+   "sample_offset": 8,
+   "bytes": "earchers are concerned with the conservation of th"
+  }
+ ],
+ "summary": {
+  "k2_explain_40": {
+   "windows": 1,
+   "max_verbatim_bytes": 50,
+   "sample_offsets": [
+    79,
+    79
+   ]
+  },
+  "k2_describe_40": {
+   "windows": 9,
+   "max_verbatim_bytes": 58,
+   "sample_offsets": [
+    102,
+    110
+   ]
+  },
+  "k2_explain_34": {
+   "windows": 5,
+   "max_verbatim_bytes": 54,
+   "sample_offsets": [
+    4,
+    8
+   ]
+  }
+ },
+ "result": "overlap"
+}

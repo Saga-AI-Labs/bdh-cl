@@ -1,0 +1,35 @@
+{
+  "schema": "key2_generation",
+  "started_at": "2026-11-29T16:03:36+0100",
+  "checkpoint": "out/host/bdh_files_host100m-e1_last.pt",
+  "checkpoint_bytes": 1211153925,
+  "checkpoint_mtime": 1795958879,
+  "checkpoint_sha256": "f1516a292dbdceab503bf2b870cc6bb1799bdda63139330ec3d4dade18024803",
+  "prompts": "data/evals/key2_prompts_v1.json",
+  "prompts_sha256": "c1d9c62cafffa8299d860a344318d37f9d91f272870bdc5586d55be0bf12e23c",
+  "prompt_counts": {
+    "total": 133,
+    "gate": 100,
+    "diagnostic": 33,
+    "families": {
+      "explain": 50,
+      "describe": 50,
+      "argue": 33
+    }
+  },
+  "max_new_bytes": 256,
+  "decoding": "greedy argmax, temperature 0, one sample per prompt",
+  "block_size": 512,
+  "device": "cuda",
+  "dtype": "float32",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "hostname": "spark-da5a",
+  "git_head": "4d7ef9854f3a11b94da127a8a2e0399177d9daa9",
+  "rows": 133,
+  "rows_resumed": 0,
+  "rows_written": 133,
+  "rows_total": 133,
+  "finished_at": "2026-11-29T16:26:04+0100",
+  "wall_s": 1347.9
+}

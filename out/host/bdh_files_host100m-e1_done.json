@@ -1,0 +1,16 @@
+{
+ "schema": "host_run_done_v1",
+ "step": 488281,
+ "start_step": 0,
+ "best_val": 0.8980766385793686,
+ "wall_seconds": 395302.2,
+ "data_sha256": "41b54b058e2d414d4048520a8c1f2ef3d60a0d6114fe44de586a09442f545cb1",
+ "cfg_fingerprint": "33ec8e3d99c04688b2344c6f16adcef17510f356612f8f0b86bef9d67021733b",
+ "git_sha": "f49d9b5dec11ba07886f00ae1b16b6343f9be7fc",
+ "dataset": "files",
+ "run_name": "host100m-e1",
+ "checkpoint": "out/host/bdh_files_host100m-e1_last.pt",
+ "checkpoint_bytes": 1211153925,
+ "checkpoint_sha256": "f1516a292dbdceab503bf2b870cc6bb1799bdda63139330ec3d4dade18024803",
+ "peak_allocated_gib": 13.315
+}
