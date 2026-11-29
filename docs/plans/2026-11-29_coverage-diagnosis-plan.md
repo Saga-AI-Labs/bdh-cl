@@ -1,9 +1,10 @@
 # Coverage-diagnosis plan (2026-11-29)
 
-**Status: PLAN, not a prereg. Nothing here authorizes a training run.** It
-authorizes only CPU analysis of data already on disk. The numeric decision
-thresholds in section 6 are **proposed** and become binding only after operator
-sign-off; until then they are a draft for review.
+**Status: FROZEN 2026-11-29 (operator sign-off).** This plan authorizes only
+CPU analysis of data already on disk; it authorizes no training run. The
+decision thresholds in section 6 are frozen at the signed values (`L >= 0.50`,
+`S >= 0.30` high, `0.25-0.30` borderline). The sign-off is recorded in section
+8.
 
 - Objective served: a competent chat model on BDH-CL. This diagnosis decides
   which next arm is worth a multi-day run; it is not itself a run.
@@ -98,12 +99,27 @@ same way as a sanity check only; the model never trained on them.
   position i not seen earlier in the same document, bucketed by byte offset
   (0-128, 128-256, 256-512, 512-1024, >1024). A document with real structure
   keeps introducing new 4-grams; a templated or list document saturates early.
+- **operational "non-saturating" test** (this is the exact rule that makes the
+  S call non-subjective; computed only for documents >= 1024 B):
+  - `e` = novel-4-gram fraction in the 0-128 B bucket (early baseline);
+  - `late` = novel-4-gram fraction in the >1024 B bucket, or the 512-1024 B
+    bucket if the document has no >1024 B content;
+  - the document is **non-saturating** iff `late >= 0.5 * e` **and**
+    `late >= 0.10`.
+  - The constants (ratio 0.5, floor 0.10) are frozen with this plan. The full
+    per-bucket distribution is reported so the call is auditable; the constants
+    change only by a new decision.
 - **cross-sentence dependency proxy**: fraction of sentences (split on `.?!`)
   that share a rare content word (document frequency <= 0.1 %) with a sentence
   more than 128 B earlier. This is a cheap stand-in for "depends on earlier
   content", not a parse.
 - report the byte share of train that is in documents long enough (>= 1 KB) to
   carry a 256 B proposition with room for preamble.
+
+**S** (the long-range structure signal that drives the decision) is the
+**byte-weighted** share of train bytes in documents that are both `>= 1024 B`
+and non-saturating by the test above. Document-weighted figures are reported
+alongside but do not drive the decision: the model sees bytes.
 
 ## 5. Scripts and outputs
 
@@ -121,29 +137,31 @@ records the numbers, the decision-rule outcome, and the recommended arm.
 Budget: ~1-2 days, no GPU. The only heavy step is re-reading ~4.85 GB parquet
 once; everything else is a single streaming pass.
 
-## 6. Decision rule (PROPOSED - needs sign-off)
-
-The rule maps the two answers to one arm. Thresholds are provisional and are the
-thing the operator is asked to confirm or move; the *structure* of the rule is
-what makes the diagnosis pre-registered rather than post-hoc.
+## 6. Decision rule (FROZEN 2026-11-29)
 
 Let `L` = low-structure byte share (boilerplate + list/table + near-duplicate
-templated + documents < 512 B), and `S` = long-range structure signal (byte
-share in documents >= 1 KB that also show a non-saturating novel-content curve).
+templated + documents < 512 B), byte-weighted; and `S` = long-range structure
+signal defined in section 4.3 (byte share in documents >= 1 KB that pass the
+non-saturating test), byte-weighted.
 
 | condition | reading | arm |
 |---|---|---|
 | `L >= 0.50` | the mixture is mostly low-structure; repetition is taught | **(a) cleaner / higher-structure mixture** |
-| `L < 0.50` and `S` low | structure exists but is too sparse for 100M in one pass | **(b) more unique bytes at ~100M**, or **(c) epochs** on the better mixture |
-| `L < 0.50` and `S` high | the data is fine; 100M capacity is the limit | **(d) modest depth (D4)** - the only case that names composition/capacity, not bytes |
+| `L < 0.50` and `S < 0.25` | structure exists but is too sparse for 100M in one pass | **(b) more unique bytes at ~100M**, or **(c) epochs** on the better mixture |
+| `L < 0.50` and `0.25 <= S < 0.30` | borderline structure | **(b)/(c)** (borderline defaults to the data-leaning arm, never (d)) |
+| `L < 0.50` and `S >= 0.30` | the data is fine; 100M capacity is the limit | **(d) modest depth (D4)** - the only case that names capacity, not bytes |
 
-Tie-breakers, proposed:
+Tie-breakers (frozen):
 
-- if `L` is near 0.50 (0.45-0.55), prefer (a) then (b): cleaning is cheaper than
-  more bytes and dominates if structure is even plausibly the issue;
+- if `L` is in the band 0.45-0.55, prefer (a) then (b): cleaning is cheaper
+  than more bytes and dominates if structure is even plausibly the issue;
 - (c) epochs is chosen over (b) only if the diagnosis shows the unique-byte pool
   is already large (distinct bytes >> 2 GB) and the limit is passes, not volume;
-- (d) is never chosen on this evidence alone if `L >= 0.50`.
+- (d) is never chosen on this evidence alone if `L >= 0.50`, and never from the
+  borderline S band.
+
+Byte-weighted figures drive every call above; document-weighted figures are
+reported for context only.
 
 ## 7. What this diagnosis does not do
 
@@ -155,9 +173,20 @@ Tie-breakers, proposed:
   only.
 - It does not change any frozen artifact.
 
-## 8. Open decisions for the operator
+## 8. Sign-off (2026-11-29)
 
-1. Confirm or move the `L = 0.50` and `S` thresholds in section 6, and the
-   tie-breakers. These are the only binding numbers in this plan.
-2. Confirm the arm order (a) -> (b)/(c) -> (d) matches intent.
-3. Confirm CPU-only, no GPU, ~1-2 days is acceptable before any training spend.
+The operator signed off and froze this plan with these values:
+
+1. `L >= 0.50` is the primary trigger for arm (a).
+2. `S >= 0.30` is high; `0.25-0.30` is borderline and defaults to (b)/(c).
+3. Byte-weighted figures drive the decision; document-weighted figures are
+   reported for context.
+4. The non-saturating test in section 4.3 (ratio 0.5, floor 0.10) is the frozen
+   operational definition of S.
+5. Arm order (a) -> (b)/(c) -> (d), with the tie-breakers as written.
+6. CPU-only, no GPU, ~1-2 days before any training spend.
+
+The near-duplicate (MinHash) and internal-repetition metrics are to be reported
+prominently in the diagnosis report, per the same sign-off.
+
+No frozen artifact is changed by this sign-off; it freezes this plan only.
