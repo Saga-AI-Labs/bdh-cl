@@ -1,0 +1,98 @@
+{
+ "schema": "coverage_census_v1",
+ "date": "2026-11-29",
+ "source": "build_host_corpus reconstruction of data/host/fineweb_train.txt",
+ "train_documents": 417864,
+ "train_bytes": 1999164156,
+ "cross_check": {
+  "manifest_documents": 417864,
+  "manifest_bytes": 1999999882,
+  "documents_match": true,
+  "bytes_match": true
+ },
+ "length_bytes": {
+  "min": 198,
+  "max": 604920,
+  "p10": 979,
+  "p50": 2958,
+  "p90": 9031,
+  "p99": 35387
+ },
+ "byte_share_lt": {
+  "256": 0.0,
+  "512": 0.0012,
+  "1024": 0.0173,
+  "2048": 0.0898
+ },
+ "doc_share_lt": {
+  "256": 0.0001,
+  "512": 0.0141,
+  "1024": 0.1103,
+  "2048": 0.3386
+ },
+ "low_structure_core": {
+  "short_lt512": {
+   "docs": 5881,
+   "bytes": 2493985,
+   "byte_share": 0.0012,
+   "doc_share": 0.0141
+  },
+  "list": {
+   "docs": 10285,
+   "bytes": 27287613,
+   "byte_share": 0.0136,
+   "doc_share": 0.0246
+  },
+  "table": {
+   "docs": 6801,
+   "bytes": 26280800,
+   "byte_share": 0.0131,
+   "doc_share": 0.0163
+  },
+  "boilerplate_heavy": {
+   "docs": 0,
+   "bytes": 0,
+   "byte_share": 0.0,
+   "doc_share": 0.0
+  },
+  "union_any": {
+   "docs": 21543,
+   "bytes": 53970190,
+   "byte_share": 0.027,
+   "doc_share": 0.0516
+  },
+  "note": "L_core excludes near-duplicate templated text; coverage_near_dup.py adds it"
+ },
+ "long_range": {
+  "docs_ge1024": 371766,
+  "bytes_ge1024": 1964671389,
+  "byte_share_ge1024": 0.9827,
+  "non_saturating": {
+   "docs": 235978,
+   "bytes": 685735406,
+   "byte_share": 0.343,
+   "doc_share": 0.5647,
+   "S": 0.343
+  },
+  "definition": "S = byte share in docs >=1024 B with late >= 0.5*e and late >= 0.10"
+ },
+ "internal_repetition": {
+  "distinct4_mean": 0.5926,
+  "distinct4_median": 0.597,
+  "longest_repeat_bytes": {
+   "max": 826,
+   "median": 28,
+   "p90": 54,
+   "p99": 153
+  },
+  "longest_repeat_skipped_docs_gt_8192": 49143
+ },
+ "boilerplate_lines": {
+  "max_line_bytes": 60,
+  "df_threshold": 0.001,
+  "count": 5
+ },
+ "outputs": {
+  "per_doc": "out/coverage/census_per_doc.jsonl"
+ }
+}

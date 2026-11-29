@@ -1,0 +1,29 @@
+{
+ "schema": "coverage_near_dup_v1",
+ "date": "2026-11-29",
+ "method": "MinHash (perms=64) + LSH (16 bands x 4 rows), 32-byte shingles, J>=0.80",
+ "sample": {
+  "docs": 40000,
+  "of": 417864,
+  "seed": 1337,
+  "selection": "evenly spaced over source row order"
+ },
+ "near_duplicate": {
+  "docs": 4,
+  "bytes": 26287,
+  "doc_share": 0.0001,
+  "byte_share": 0.0001
+ },
+ "combined_L": {
+  "docs": 2034,
+  "bytes": 4980394,
+  "doc_share": 0.0508,
+  "byte_share": 0.0258,
+  "definition": "sampled docs flagged low-structure by census OR near-duplicate"
+ },
+ "L_core_on_sample": {
+  "byte_share": 0.0256,
+  "note": "census L_core recomputed on the sample for a like-for-like comparison"
+ },
+ "note": "byte shares are ratio estimates over a random document sample; the full-set L_core is in coverage_census.json"
+}
