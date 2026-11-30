@@ -74,19 +74,22 @@ change.
 | data order | shuffled-onepass, seed 1337 | unchanged |
 | run-name / out | host100m-e1 / out/host | host100m-d4 / out/host |
 
-**Cost is estimated, not measured.** If per-step time scales with depth, 8/4 x
-0.8097 = 1.62 s/step -> ~9.15 d. The plan's earlier 7.8 d assumed 3.9 d for 4
-layers; the actual 4-layer run was 4.575 d, so 7.8 d is likely too low. **A
-smoke must measure D4's step time and peak memory before the full run is
-launched.**
+**Cost was estimated, now measured.** Smoke (2026-11-30, 600 steps, same box):
+steady-state **1.548 s/step** (interval 401-600, no eval inside it; the 1724
+ms interval included the step-300 eval), params 100,925,440, peak **22.86 GiB
+allocated / 23.19 GiB reserved** (the ~64 GiB figure in the planning table was
+pessimistic). Applying the host's measured overhead factor (real run 0.8095 vs
+smoke 0.799 s/step, +1.3 %), D4 is ~1.568 s/step -> 488,281 x 1.568 = **~765,600
+s = ~8.86 d**.
 
-Memory: the plan's table puts 100M 8-layer route-aware at ~64 GiB estimated on
-a 97.35 GiB cap (~66 %). The smoke also checks this.
+Memory is not a constraint: 23 GiB against a 97.35 GiB cap.
 
 ## 5. Ceiling
 
 G0 ceiling: 14 GPU-days for this leg (host + one follow-up arm). Host actual
-4.575 d. If D4 is ~9.15 d, the leg is **13.73 d**, 0.27 d under the ceiling.
+4.575 d. The D4 smoke measured ~8.86 d, so the leg is **~13.44 d**, about
+0.56 d under the ceiling. The arm may start under the frozen ceiling rule
+(measured wall clock does not cross 14 d).
 
 The ceiling is an authorisation bound, not a kill rule. If the D4 smoke measures
 a step time that would push the leg past 14 d (i.e. D4 > ~9.4 d), D4 is not
@@ -130,6 +133,8 @@ not the frozen model gate (4.50). They match the bars proposed for the declined
 
 ## 8. Next actions
 
-1. Smoke D4 (~600 steps) to measure step time and peak memory.
-2. If the measured cost keeps the leg under 14 d, launch the full D4 run.
-3. If not, return to the operator for a ceiling decision before launch.
+1. Smoke D4 measured ~8.86 d and 23 GiB peak; the leg is ~13.44 d, inside the
+   14 d ceiling. Done 2026-11-30.
+2. Launch the full D4 run (`--n-layer 8`, run-name `host100m-d4`, out-dir
+   `out/host/d4`).
+3. Evaluate on `last` against the section 6 signals when it reports `done`.
