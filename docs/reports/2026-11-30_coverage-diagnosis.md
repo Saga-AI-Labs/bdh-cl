@@ -157,9 +157,10 @@ limit". Section 7 states where that reading is soft.
    (`vocab_size = 256`), so 2 GB is ~2 B byte-tokens for 100M parameters = **20
    bytes/parameter**. That is Chinchilla compute-optimal, but low against modern
    small-model practice, which uses far more. D4 keeps parameters fixed and does
-   not add data, so it does not test the data-volume hypothesis. A 2-4 epoch
-   pass over the same 2 GB (arm (c), ~1-2 d) would test it far more cheaply than
-   D4 (~7.8 d compiled).
+   not add data, so it does not test the data-volume hypothesis. A 2-epoch pass
+   over the same 2 GB (arm (c)) would test it but costs ~9.15 d at the measured
+   0.8097 s/step (976,562 steps), i.e. about the same as D4, so it was declined
+   on cost, not evidence. The hypothesis is recorded as unresolved.
 3. **What (d) actually tests.** D4 is 8 layers at fixed 100M parameters: a
    composition change, not more capacity. If repetition is a depth/composition
    artifact in BDH at 100M, D4 can show it. If it is a data-volume or
@@ -190,18 +191,16 @@ limit". Section 7 states where that reading is soft.
 Both scripts are deterministic CPU-only. `coverage_near_dup.py` reads
 `census_per_doc.jsonl` and fails loudly if a sampled document is absent from it.
 
-## 10. Decision needed
+## 10. Decision (resolved 2026-11-30)
 
-The frozen rule selects **(d) D4**. Before committing ~7.8 GPU-days to it, the
-operator should choose:
+The frozen rule selected **(d) D4**, and that is the arm being taken. A
+deviation to arm (c) two-epochs over the same 2 GB was considered and declined:
+the clean 2-epoch cost is ~9.15 GPU-days at the measured 0.8097 s/step, not the
+~1-2 days first assumed, so it is not materially cheaper than D4 (~9.15 d
+estimated). The full reasoning, the corrected cost arithmetic, and the D4
+specification are in `docs/notes/2026-11-30_arm-choice-after-coverage.md`.
 
-1. **Follow the rule: plan D4** (8 layers, 100M params, same 2 GB). This is the
-   pre-registered path; the diagnosis supports "not the data".
-2. **Insert a cheaper data-volume test first: arm (c) epochs** (2-4 passes over
-   the same 2 GB, ~1-2 d). This is a deviation from the frozen rule, needs a new
-   decision record, and directly tests the 20-bytes/parameter hypothesis that D4
-   leaves untouched.
-
-Either way the diagnosis's own job is done: it rejected arm (a) with margin and
-measured the structure. The (d) vs (c) choice is the operator's, on evidence that
-section 7 states plainly.
+**The data-volume hypothesis is unresolved, not ruled out.** This diagnosis
+shows the data is not low-structure and that the model amplifies repetition
+beyond the corpus; it does not show that 2 GB is enough data for 100M. That
+question stayed open when the (c) probe was declined on cost.
