@@ -149,7 +149,7 @@ not the frozen model gate (4.50). They match the bars proposed for the declined
 | log | `out/host/d4.log` |
 | checkpoints | `out/host/d4/`, every 5,000 steps |
 | done marker | `out/host/d4/bdh_files_host100m-d4_done.json` |
-| first interval | step 200 at **1,559 ms/step**, lr 1e-4 (warmup) - 8-layer rate confirmed (host 4-layer ~0.8 s/step) |
+| first interval | step 200 at **1,559 ms/step**, lr 1e-4 (warmup); the host 4-layer run was ~0.8 s/step, so this is the 8-layer rate and `--n-layer 8` took effect |
 | ETA | 488,281 x 1.559 s = ~761,000 s = ~8.81 d, plus ~1.3 % overhead -> **~8.9 d, ~2026-12-09** |
 
 The run is detached (setsid), so it survives session restarts. It writes
