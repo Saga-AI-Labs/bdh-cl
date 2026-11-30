@@ -138,3 +138,19 @@ not the frozen model gate (4.50). They match the bars proposed for the declined
 2. Launch the full D4 run (`--n-layer 8`, run-name `host100m-d4`, out-dir
    `out/host/d4`).
 3. Evaluate on `last` against the section 6 signals when it reports `done`.
+
+### Launch record (2026-11-30)
+
+| field | value |
+|---|---|
+| process | `setsid nohup scripts/quinn/launch_host.sh --n-layer 8 --run-name host100m-d4 --out-dir out/host/d4` |
+| launcher pid | 430340 (python worker 430342) |
+| started | 2026-11-30T05:27 CET |
+| log | `out/host/d4.log` |
+| checkpoints | `out/host/d4/`, every 5,000 steps |
+| done marker | `out/host/d4/bdh_files_host100m-d4_done.json` |
+| first interval | step 200 at **1,559 ms/step**, lr 1e-4 (warmup) - 8-layer rate confirmed (host 4-layer ~0.8 s/step) |
+| ETA | 488,281 x 1.559 s = ~761,000 s = ~8.81 d, plus ~1.3 % overhead -> **~8.9 d, ~2026-12-09** |
+
+The run is detached (setsid), so it survives session restarts. It writes
+checkpoints every 5,000 steps and `--resume` continues from `out/host/d4`.
